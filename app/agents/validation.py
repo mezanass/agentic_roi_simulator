@@ -29,7 +29,7 @@ class ValidationAgent(BaseAgent):
         flat.update(uni.model_dump() if hasattr(uni, "model_dump") else uni)
         dom = payload.get("domain_inputs", {})
         if dom and hasattr(dom, "model_dump"):
-            dom = dom.model_dump(exclude_none=True)
+            dom = dom.model_dump(exclude_none=True, by_alias=True)
         if dom:
             for v in dom.values():
                 if v:
