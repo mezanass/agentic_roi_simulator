@@ -1,0 +1,767 @@
+{
+  "workbook_name": "Copy of ROI_Simulator_Master_Tables.xlsx",
+  "sheets": [
+    {
+      "sheet_name": "1. Domains List",
+      "tables": [
+        {
+          "table_id": "1. Domains List|T1",
+          "title": null,
+          "n_records": 7,
+          "headers": [
+            "Domain_ID",
+            "Domain_Name",
+            "Description",
+            "When_to_Use"
+          ],
+          "key_columns": [
+            "Domain_ID"
+          ],
+          "sample": [
+            {
+              "Domain_ID": "D1"
+            },
+            {
+              "Domain_ID": "D2"
+            },
+            {
+              "Domain_ID": "D3"
+            },
+            {
+              "Domain_ID": "D4"
+            },
+            {
+              "Domain_ID": "D5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sheet_name": "2. Universal Inputs",
+      "tables": [
+        {
+          "table_id": "2. Universal Inputs|T1",
+          "title": "A.1 PROJECT PARAMETERS",
+          "n_records": 2,
+          "headers": [
+            "Input_",
+            "Input_Name",
+            "Type",
+            "Unit",
+            "PreAI__PostAI",
+            "Validation_Rules",
+            "Participates_in_Outputs",
+            "Formula_Linkage"
+          ],
+          "key_columns": [
+            "Input_"
+          ],
+          "sample": [
+            {
+              "Input_": "U1"
+            },
+            {
+              "Input_": "U2"
+            }
+          ]
+        },
+        {
+          "table_id": "2. Universal Inputs|T2",
+          "title": "A.2 BASELINE LABOR COSTS (Pre-AI)",
+          "n_records": 4,
+          "headers": [
+            "Input_",
+            "Input_Name",
+            "Type",
+            "Unit",
+            "PreAI__PostAI",
+            "Validation_Rules",
+            "Participates_in_Outputs",
+            "Formula_Linkage"
+          ],
+          "key_columns": [
+            "Input_"
+          ],
+          "sample": [
+            {
+              "Input_": "U3"
+            },
+            {
+              "Input_": "U4"
+            },
+            {
+              "Input_": "U5"
+            },
+            {
+              "Input_": "U6"
+            }
+          ]
+        },
+        {
+          "table_id": "2. Universal Inputs|T3",
+          "title": "A.3 BASELINE INFRASTRUCTURE COSTS (Pre-AI)",
+          "n_records": 7,
+          "headers": [
+            "Input_",
+            "Input_Name",
+            "Type",
+            "Unit",
+            "PreAI__PostAI",
+            "Validation_Rules",
+            "Participates_in_Outputs",
+            "Formula_Linkage"
+          ],
+          "key_columns": [
+            "Input_"
+          ],
+          "sample": [
+            {
+              "Input_": "U7"
+            },
+            {
+              "Input_": "U8"
+            },
+            {
+              "Input_": "U9"
+            },
+            {
+              "Input_": "U10"
+            },
+            {
+              "Input_": "U11"
+            }
+          ]
+        },
+        {
+          "table_id": "2. Universal Inputs|T4",
+          "title": "A.4 AI IMPLEMENTATION CAPEX",
+          "n_records": 1,
+          "headers": [
+            "Input_",
+            "Input_Name",
+            "Type",
+            "Unit",
+            "PreAI__PostAI",
+            "Validation_Rules",
+            "Participates_in_Outputs",
+            "Formula_Linkage"
+          ],
+          "key_columns": [
+            "Input_"
+          ],
+          "sample": [
+            {
+              "Input_": "U14"
+            }
+          ]
+        },
+        {
+          "table_id": "2. Universal Inputs|T5",
+          "title": "A.5 POST-AI WORKFORCE",
+          "n_records": 1,
+          "headers": [
+            "Input_",
+            "Input_Name",
+            "Type",
+            "Unit",
+            "PreAI__PostAI",
+            "Validation_Rules",
+            "Participates_in_Outputs",
+            "Formula_Linkage"
+          ],
+          "key_columns": [
+            "Input_"
+          ],
+          "sample": [
+            {
+              "Input_": "U15"
+            }
+          ]
+        },
+        {
+          "table_id": "2. Universal Inputs|T6",
+          "title": "A.6 POST-AI AI PLATFORM COSTS",
+          "n_records": 3,
+          "headers": [
+            "Input_",
+            "Input_Name",
+            "Type",
+            "Unit",
+            "PreAI__PostAI",
+            "Validation_Rules",
+            "Participates_in_Outputs",
+            "Formula_Linkage"
+          ],
+          "key_columns": [
+            "Input_"
+          ],
+          "sample": [
+            {
+              "Input_": "U16"
+            },
+            {
+              "Input_": "U17"
+            },
+            {
+              "Input_": "U18"
+            }
+          ]
+        },
+        {
+          "table_id": "2. Universal Inputs|T7",
+          "title": "A.7 POST-AI INFRASTRUCTURE ADJUSTMENTS",
+          "n_records": 2,
+          "headers": [
+            "Input_",
+            "Input_Name",
+            "Type",
+            "Unit",
+            "PreAI__PostAI",
+            "Validation_Rules",
+            "Participates_in_Outputs",
+            "Formula_Linkage"
+          ],
+          "key_columns": [
+            "Input_"
+          ],
+          "sample": [
+            {
+              "Input_": "U19"
+            },
+            {
+              "Input_": "U20"
+            }
+          ]
+        },
+        {
+          "table_id": "2. Universal Inputs|T8",
+          "title": "A.8 VOLUME METRICS (for Break-Even calculation)",
+          "n_records": 1,
+          "headers": [
+            "Input_",
+            "Input_Name",
+            "Type",
+            "Unit",
+            "PreAI__PostAI",
+            "Validation_Rules",
+            "Participates_in_Outputs",
+            "Formula_Linkage"
+          ],
+          "key_columns": [
+            "Input_"
+          ],
+          "sample": [
+            {
+              "Input_": "U21"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sheet_name": "3. Universal Outputs",
+      "tables": [
+        {
+          "table_id": "3. Universal Outputs|T1",
+          "title": "UNIVERSAL OUTPUTS - AUTO-CALCULATED FROM UNIVERSAL INPUTS",
+          "n_records": 17,
+          "headers": [
+            "Output_Name",
+            "Formula",
+            "Inputs_Used"
+          ],
+          "key_columns": [
+            "Output_Name"
+          ],
+          "sample": [
+            {
+              "Output_Name": "Annual OPEX_baseline"
+            },
+            {
+              "Output_Name": "Annual OPEX_post-AI"
+            },
+            {
+              "Output_Name": "TCO Baseline"
+            },
+            {
+              "Output_Name": "TCO Post-AI"
+            },
+            {
+              "Output_Name": "Annual Gross Savings"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sheet_name": "4. Domain 1 - Efficiency",
+      "tables": [
+        {
+          "table_id": "4. Domain 1 - Efficiency|T1",
+          "title": "Display only if Domain D1 is selected",
+          "n_records": 2,
+          "headers": [
+            "Input_",
+            "Input_Name",
+            "Type",
+            "Unit",
+            "PreAI__PostAI",
+            "Validation_Rules",
+            "Participates_in_Outputs",
+            "Formula_Linkage"
+          ],
+          "key_columns": [
+            "Input_"
+          ],
+          "sample": [
+            {
+              "Input_": "D1.1"
+            },
+            {
+              "Input_": "D1.2"
+            }
+          ]
+        },
+        {
+          "table_id": "4. Domain 1 - Efficiency|T2",
+          "title": "DOMAIN 1 OUTPUTS",
+          "n_records": 2,
+          "headers": [
+            "Output_Name",
+            "Formula",
+            "Inputs_Used"
+          ],
+          "key_columns": [
+            "Output_Name"
+          ],
+          "sample": [
+            {
+              "Output_Name": "Time Saved per Transaction (hours)"
+            },
+            {
+              "Output_Name": "Efficiency Gain %"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sheet_name": "5. Domain 2 - Workforce",
+      "tables": [
+        {
+          "table_id": "5. Domain 2 - Workforce|T1",
+          "title": "DOMAIN 2 OUTPUTS (Already calculated in Universal Outputs)",
+          "n_records": 3,
+          "headers": [
+            "Output_Name",
+            "Formula",
+            "Inputs_Used"
+          ],
+          "key_columns": [
+            "Output_Name"
+          ],
+          "sample": [
+            {
+              "Output_Name": "FTE Reallocation"
+            },
+            {
+              "Output_Name": "FTE Reduction %"
+            },
+            {
+              "Output_Name": "Annual Labor Cost Savings"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sheet_name": "6. Domain 3 - Quality",
+      "tables": [
+        {
+          "table_id": "6. Domain 3 - Quality|T1",
+          "title": "Display only if Domain D3 is selected",
+          "n_records": 6,
+          "headers": [
+            "Input_",
+            "Input_Name",
+            "Type",
+            "Unit",
+            "PreAI__PostAI",
+            "Validation_Rules",
+            "Participates_in_Outputs",
+            "Formula_Linkage"
+          ],
+          "key_columns": [
+            "Input_"
+          ],
+          "sample": [
+            {
+              "Input_": "D3.1"
+            },
+            {
+              "Input_": "D3.2"
+            },
+            {
+              "Input_": "D3.3"
+            },
+            {
+              "Input_": "D3.4"
+            },
+            {
+              "Input_": "D3.5"
+            }
+          ]
+        },
+        {
+          "table_id": "6. Domain 3 - Quality|T2",
+          "title": "DOMAIN 3 OUTPUTS",
+          "n_records": 3,
+          "headers": [
+            "Output_Name",
+            "Formula",
+            "Inputs_Used"
+          ],
+          "key_columns": [
+            "Output_Name"
+          ],
+          "sample": [
+            {
+              "Output_Name": "Error Rate Reduction (% points)"
+            },
+            {
+              "Output_Name": "Accuracy Improvement (% points)"
+            },
+            {
+              "Output_Name": "Quality Cost Savings (MAD/year)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sheet_name": "7. Domain 4 - CX",
+      "tables": [
+        {
+          "table_id": "7. Domain 4 - CX|T1",
+          "title": "Display only if Domain D4 is selected",
+          "n_records": 6,
+          "headers": [
+            "Input_",
+            "Input_Name",
+            "Type",
+            "Unit",
+            "PreAI__PostAI",
+            "Validation_Rules",
+            "Participates_in_Outputs",
+            "Formula_Linkage"
+          ],
+          "key_columns": [
+            "Input_"
+          ],
+          "sample": [
+            {
+              "Input_": "D4.1"
+            },
+            {
+              "Input_": "D4.2"
+            },
+            {
+              "Input_": "D4.3"
+            },
+            {
+              "Input_": "D4.4"
+            },
+            {
+              "Input_": "D4.5"
+            }
+          ]
+        },
+        {
+          "table_id": "7. Domain 4 - CX|T2",
+          "title": "DOMAIN 4 OUTPUTS",
+          "n_records": 3,
+          "headers": [
+            "Output_Name",
+            "Formula",
+            "Inputs_Used"
+          ],
+          "key_columns": [
+            "Output_Name"
+          ],
+          "sample": [
+            {
+              "Output_Name": "Satisfaction Improvement (points)"
+            },
+            {
+              "Output_Name": "NPS Improvement (points)"
+            },
+            {
+              "Output_Name": "Response Time Reduction (hours/days)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sheet_name": "8. Domain 5 - Risk",
+      "tables": [
+        {
+          "table_id": "8. Domain 5 - Risk|T1",
+          "title": "Display only if Domain D5 is selected",
+          "n_records": 4,
+          "headers": [
+            "Input_",
+            "Input_Name",
+            "Type",
+            "Unit",
+            "PreAI__PostAI",
+            "Validation_Rules",
+            "Participates_in_Outputs",
+            "Formula_Linkage"
+          ],
+          "key_columns": [
+            "Input_"
+          ],
+          "sample": [
+            {
+              "Input_": "D5.1"
+            },
+            {
+              "Input_": "D5.2"
+            },
+            {
+              "Input_": "D5.3"
+            },
+            {
+              "Input_": "D5.4"
+            }
+          ]
+        },
+        {
+          "table_id": "8. Domain 5 - Risk|T2",
+          "title": "DOMAIN 5 OUTPUTS",
+          "n_records": 3,
+          "headers": [
+            "Output_Name",
+            "Formula",
+            "Inputs_Used"
+          ],
+          "key_columns": [
+            "Output_Name"
+          ],
+          "sample": [
+            {
+              "Output_Name": "Fraud Prevention Savings (MAD/year)"
+            },
+            {
+              "Output_Name": "Claim Leakage Reduction (MAD/year)"
+            },
+            {
+              "Output_Name": "Total Risk Mitigation Savings (MAD/year)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sheet_name": "9. Domain 6 - Revenue",
+      "tables": [
+        {
+          "table_id": "9. Domain 6 - Revenue|T1",
+          "title": "Display only if Domain D6 is selected",
+          "n_records": 5,
+          "headers": [
+            "Input_",
+            "Input_Name",
+            "Type",
+            "Unit",
+            "PreAI__PostAI",
+            "Validation_Rules",
+            "Participates_in_Outputs",
+            "Formula_Linkage"
+          ],
+          "key_columns": [
+            "Input_"
+          ],
+          "sample": [
+            {
+              "Input_": "D6.1"
+            },
+            {
+              "Input_": "D6.2"
+            },
+            {
+              "Input_": "D6.3"
+            },
+            {
+              "Input_": "D6.4"
+            },
+            {
+              "Input_": "D6.5"
+            }
+          ]
+        },
+        {
+          "table_id": "9. Domain 6 - Revenue|T2",
+          "title": "DOMAIN 6 OUTPUTS",
+          "n_records": 2,
+          "headers": [
+            "Output_Name",
+            "Formula",
+            "Inputs_Used"
+          ],
+          "key_columns": [
+            "Output_Name"
+          ],
+          "sample": [
+            {
+              "Output_Name": "Churn Reduction (% points)"
+            },
+            {
+              "Output_Name": "Revenue Retention from Churn Reduction (MAD/year)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sheet_name": "10. Domain 7 - Assets",
+      "tables": [
+        {
+          "table_id": "10. Domain 7 - Assets|T1",
+          "title": "Display only if Domain D7 is selected",
+          "n_records": 5,
+          "headers": [
+            "Input_",
+            "Input_Name",
+            "Type",
+            "Unit",
+            "PreAI__PostAI",
+            "Validation_Rules",
+            "Participates_in_Outputs",
+            "Formula_Linkage"
+          ],
+          "key_columns": [
+            "Input_"
+          ],
+          "sample": [
+            {
+              "Input_": "D7.1"
+            },
+            {
+              "Input_": "D7.2"
+            },
+            {
+              "Input_": "D7.3"
+            },
+            {
+              "Input_": "D7.4"
+            },
+            {
+              "Input_": "D7.5"
+            }
+          ]
+        },
+        {
+          "table_id": "10. Domain 7 - Assets|T2",
+          "title": "DOMAIN 7 OUTPUTS",
+          "n_records": 4,
+          "headers": [
+            "Output_Name",
+            "Formula",
+            "Inputs_Used"
+          ],
+          "key_columns": [
+            "Output_Name"
+          ],
+          "sample": [
+            {
+              "Output_Name": "Maintenance Cost Reduction (MAD/year)"
+            },
+            {
+              "Output_Name": "Uptime Improvement (% points)"
+            },
+            {
+              "Output_Name": "Downtime Cost Avoidance (MAD/year)"
+            },
+            {
+              "Output_Name": "Total Asset Optimization Savings (MAD/year)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sheet_name": "11. Validation Rules",
+      "tables": [
+        {
+          "table_id": "11. Validation Rules|T1",
+          "title": "CROSS-INPUT VALIDATIONS (Critical)",
+          "n_records": 11,
+          "headers": [
+            "Rule_",
+            "Validation_Rule",
+            "Error_Message"
+          ],
+          "key_columns": [],
+          "sample": [
+            {
+              "Rule_": "1",
+              "Validation_Rule": "U15 < U3"
+            },
+            {
+              "Rule_": "2",
+              "Validation_Rule": "U20 ≤ U10"
+            },
+            {
+              "Rule_": "3",
+              "Validation_Rule": "D1.2 < D1.1"
+            },
+            {
+              "Rule_": "4",
+              "Validation_Rule": "D3.2 < D3.1"
+            },
+            {
+              "Rule_": "5",
+              "Validation_Rule": "D3.4 > D3.3"
+            }
+          ]
+        },
+        {
+          "table_id": "11. Validation Rules|T2",
+          "title": "WARNINGS (Non-Blocking)",
+          "n_records": 5,
+          "headers": [
+            "Warning_",
+            "Condition",
+            "Warning_Message"
+          ],
+          "key_columns": [],
+          "sample": [
+            {
+              "Warning_": "1",
+              "Condition": "FTE reduction > 50%"
+            },
+            {
+              "Warning_": "2",
+              "Condition": "AHT reduction > 70%"
+            },
+            {
+              "Warning_": "3",
+              "Condition": "CAPEX > 10M MAD"
+            },
+            {
+              "Warning_": "4",
+              "Condition": "ROI < 15%"
+            },
+            {
+              "Warning_": "5",
+              "Condition": "Payback > 24 months"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
