@@ -19,7 +19,8 @@ class SessionStore:
         cls,
         validated_inputs: Dict[str, Any],
         calculations: Dict[str, Any],
-        pending_kpis: List[Dict[str, Any]]
+        pending_kpis: List[Dict[str, Any]],
+        initial_report: Optional[Dict[str, Any]] = None
     ) -> str:
         """
         Save simulation context and return session_id.
@@ -28,6 +29,7 @@ class SessionStore:
             validated_inputs: The validated user inputs (U1-U21, D1.1, etc.)
             calculations: The calculated metrics (financial, workforce, domain)
             pending_kpis: List of KPIs that couldn't be calculated
+            initial_report: Pre-calculated report data (summary, recs, etc.)
             
         Returns:
             session_id: UUID string to reference this session
@@ -37,6 +39,7 @@ class SessionStore:
             "validated_inputs": validated_inputs,
             "calculations": calculations,
             "pending_kpis": pending_kpis,
+            "initial_report": initial_report,
             "created_at": datetime.utcnow()
         }
         

@@ -2,7 +2,7 @@ from typing import List, Optional, Dict, Any
 from enum import Enum
 from pydantic import BaseModel, Field
 from app.models.inputs import UniversalInputs, DomainInputs
-from app.models.outputs import ROISimulationResult, ValidationResult
+from app.models.outputs import ROISimulationResult, ValidationResult, FinancialMetrics, WorkforceMetrics, DomainOutputs
 
 class DomainID(str, Enum):
     D1 = "D1"
@@ -57,3 +57,9 @@ class CalculateKPIResponse(BaseModel):
     success: bool
     calculated_kpis: Optional[List[Any]] = None  # List of CalculatedKPI
     error: Optional[str] = None
+    # Full report fields (populated when all KPIs are calculated)
+    executive_summary: Optional[str] = None
+    financial_metrics: Optional[FinancialMetrics] = None
+    workforce_metrics: Optional[WorkforceMetrics] = None
+    domain_metrics: Optional[DomainOutputs] = None
+    recommendations: Optional[List[str]] = None
