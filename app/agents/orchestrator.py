@@ -5,6 +5,8 @@ from app.agents.calculation import CalculationAgent
 from app.agents.kpi_discovery import KPIDiscoveryAgent
 from app.agents.report import ReportAgent
 from app.core.llm_client import AzureOpenAIClient
+from app.core.session_store import SessionStore
+
 
 class OrchestratorAgent(BaseAgent):
     def __init__(self, llm_client: AzureOpenAIClient):
@@ -19,17 +21,38 @@ class OrchestratorAgent(BaseAgent):
         if not val["is_valid"]:
             return {"success": False, "error": "Validation failed", "validation": val}
 
-        calc = await self.calculation.execute({"validated_inputs": val["validated_inputs"], "selected_domains": payload["selected_domains"]})
+        validated_inputs = val["validated_inputs"]
+        calc = await self.calculation.execute({
+            "validated_inputs": validated_inputs,
+            "selected_domains": payload["selected_domains"]
+        })
         
         if calc["financial_metrics"].get("roi_percentage", 100) < 15:
             val["warnings"].append("ROI below 15%")
         if calc["financial_metrics"].get("payback_months", 0) > 24:
             val["warnings"].append("Payback > 24 months")
 
-        kpis = await self.kpi.execute({"calculations": calc})
+        # Get KPIs with calculation status
+        kpis = await self.kpi.execute({
+            "calculations": calc,
+            "validated_inputs": validated_inputs
+        })
+        
+        suggested_kpis = kpis.get("suggested_kpis", [])
+        
+        # Check if any KPIs are pending and save session
+        session_id = None
+        pending_kpis = [k for k in suggested_kpis if k.get("status") == "pending"]
+        if pending_kpis:
+            session_id = SessionStore.save_context(
+                validated_inputs=validated_inputs,
+                calculations=calc,
+                pending_kpis=pending_kpis
+            )
+        
         rep = await self.report.execute({"calculations": calc, "validation": val})
 
-        return {
+        result = {
             "success": True,
             "data": {
                 "executive_summary": rep["executive_summary"],
@@ -37,7 +60,13 @@ class OrchestratorAgent(BaseAgent):
                 "financial_metrics": calc["financial_metrics"],
                 "workforce_metrics": calc["workforce_metrics"],
                 "domain_metrics": calc["domain_metrics"],
-                "suggested_kpis": kpis.get("suggested_kpis", []),
+                "suggested_kpis": suggested_kpis,
                 "recommendations": rep["recommendations"],
             },
         }
+        
+        # Include session_id if there are pending KPIs
+        if session_id:
+            result["session_id"] = session_id
+            
+        return result

@@ -46,3 +46,14 @@ class HealthResponse(BaseModel):
     status: str
     version: str
     llm_connected: bool
+
+class CalculateKPIRequest(BaseModel):
+    """Request to calculate pending KPIs with additional inputs"""
+    session_id: str
+    additional_inputs: Dict[str, float]  # e.g., {"U21": 50000}
+
+class CalculateKPIResponse(BaseModel):
+    """Response from /calculate-kpi endpoint"""
+    success: bool
+    calculated_kpis: Optional[List[Any]] = None  # List of CalculatedKPI
+    error: Optional[str] = None

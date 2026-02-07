@@ -1,0 +1,379 @@
+i testes with this curl -X 'POST' \
+  'http: //localhost:8000/api/v1/roi/simulate' \
+  -H 'accept: application/json' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "use_case_description": "Implementing AI-powered customer service automation to reduce call handling time and improve operational efficiency",
+    "selected_domains": [
+        "D1",
+        "D2"
+    ],
+    "universal_inputs": {
+        "U1": 52,
+        "U2": 10,
+        "U3": 10,
+        "U4": 15000,
+        "U5": 0.15,
+        "U6": 5000,
+        "U7": 50000,
+        "U8": 10000,
+        "U9": 5000,
+        "U10": 30000,
+        "U11": 2000,
+        "U12": 1000,
+        "U13": 500,
+        "U14": 200000,
+        "U15": 6,
+        "U16": 50000,
+        "U17": 5000,
+        "U18": 10000,
+        "U19": 0.1,
+        "U20": 10000,
+        "U21": 1000
+    },
+    "domain_inputs": {
+        "D1": {
+            "D1.2": 450
+        }
+    }
+}'
+
+
+and i got this responce 
+{
+    "detail": [
+        {
+            "type": "missing",
+            "loc": [
+                "body",
+                "domain_inputs",
+                "D1",
+                "D1.1"
+            ],
+            "msg": "Field required",
+            "input": {
+                "D1.2": 450
+            },
+            "url": "https://errors.pydantic.dev/2.5/v/missing"
+        }
+    ]
+}
+
+i sent this 
+curl -X 'POST' \
+  'http: //localhost:8000/api/v1/roi/simulate' \
+  -H 'accept: application/json' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "use_case_description": "Implementing AI-powered customer service automation to reduce call handling time and improve operational efficiency",
+    "selected_domains": [
+        "D1",
+        "D2"
+    ],
+    "universal_inputs": {
+        "U1": 52,
+        "U2": 10,
+        "U3": 10,
+        "U4": 15000,
+        "U5": 0.15,
+        "U6": 5000,
+        "U7": 50000,
+        "U8": 10000,
+        "U9": 5000,
+        "U10": 30000,
+        "U11": 2000,
+        "U12": 1000,
+        "U13": 500,
+        "U14": 200000,
+        "U15": 6,
+        "U16": 50000,
+        "U17": 5000,
+        "U18": 10000,
+        "U19": 0.1,
+        "U20": 10000,
+        "U21": 1000
+    },
+    "domain_inputs": {
+        "D1": {
+            "D1.1": 120,
+            "D1.2": 45
+        }
+    }
+}'
+
+and i got this 
+{
+    "success": true,
+    "data": {
+        "executive_summary": "ROI: 299.0% with 3.0 month payback.",
+        "validation": {
+            "is_valid": true,
+            "errors": [],
+            "warnings": []
+        },
+        "financial_metrics": {
+            "annual_opex_baseline": 2218500,
+            "annual_opex_postai": 1420500,
+            "tco_baseline": 2218500,
+            "tco_postai": 1620500,
+            "annual_gross_savings": 798000,
+            "monthly_gross_savings": 66500,
+            "annual_net_savings": 598000,
+            "total_net_benefit": 598000,
+            "payback_months": 3,
+            "roi_percentage": 299,
+            "cost_reduction_percentage": 36,
+            "npv": 543636.36,
+            "npv_adjusted_roi": 171.8
+        },
+        "workforce_metrics": {
+            "fte_reallocation": 4,
+            "fte_reduction_percentage": 40,
+            "annual_labor_cost_savings": 720000
+        },
+        "domain_metrics": {
+            "D1": {
+                "time_saved_per_transaction_hours": 1.25,
+                "efficiency_gain_percentage": 62.5
+            }
+        },
+        "suggested_kpis": [
+            {
+                "name": "Cost per Transaction",
+                "formula": "OPEX / Transactions",
+                "rationale": "Core efficiency metric showing operational cost per unit of work",
+                "benchmark": "Varies by industry",
+                "status": "calculated",
+                "calculated_value": 1420.5,
+                "variables": [
+                    {
+                        "variable_name": "OPEX",
+                        "source_type": "calculated",
+                        "source_key": "annual_opex_postai",
+                        "human_label": "Annual OPEX Post-AI",
+                        "value": 1420500
+                    },
+                    {
+                        "variable_name": "Transactions",
+                        "source_type": "input",
+                        "source_key": "U21",
+                        "human_label": "Annual Transaction Volume",
+                        "value": 1000
+                    }
+                ],
+                "missing_inputs": []
+            }
+        ],
+        "recommendations": [
+            "Strong ROI - consider accelerated timeline"
+        ],
+        "session_id": null
+    },
+    "error": null
+}
+
+Excellent! It's working! 🎉
+
+The KPI feature is functioning correctly:
+
+Field	Value	Meaning
+status	"calculated"	KPI was successfully computed
+calculated_value	1420.5	OPEX (1,
+420,
+500) ÷ Transactions (1,
+000) = 1,
+420.5
+variables	Both have 
+value
+All variables resolved
+missing_inputs	[]	No missing inputs
+session_id	null	No follow-up needed
+
+
+i tested with this 
+curl -X 'POST' \
+  'http: //localhost:8000/api/v1/roi/simulate' \
+  -H 'accept: application/json' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "use_case_description": "Implementing AI-powered customer service automation to reduce call handling time and improve operational efficiency",
+    "selected_domains": [
+        "D1",
+        "D2"
+    ],
+    "universal_inputs": {
+        "U1": 52,
+        "U2": 10,
+        "U3": 10,
+        "U4": 15000,
+        "U5": 0.15,
+        "U6": 5000,
+        "U7": 50000,
+        "U8": 10000,
+        "U9": 5000,
+        "U10": 30000,
+        "U11": 2000,
+        "U12": 1000,
+        "U13": 500,
+        "U14": 200000,
+        "U15": 6,
+        "U16": 50000,
+        "U17": 5000,
+        "U18": 10000,
+        "U19": 0.1,
+        "U20": 10000
+    },
+    "domain_inputs": {
+        "D1": {
+            "D1.1": 120,
+            "D1.2": 45
+        }
+    }
+}'
+
+
+and i got this response
+{
+    "success": true,
+    "data": {
+        "executive_summary": "ROI: 299.0% with 3.0 month payback.",
+        "validation": {
+            "is_valid": true,
+            "errors": [],
+            "warnings": []
+        },
+        "financial_metrics": {
+            "annual_opex_baseline": 2218500,
+            "annual_opex_postai": 1420500,
+            "tco_baseline": 2218500,
+            "tco_postai": 1620500,
+            "annual_gross_savings": 798000,
+            "monthly_gross_savings": 66500,
+            "annual_net_savings": 598000,
+            "total_net_benefit": 598000,
+            "payback_months": 3,
+            "roi_percentage": 299,
+            "cost_reduction_percentage": 36,
+            "npv": 543636.36,
+            "npv_adjusted_roi": 171.8
+        },
+        "workforce_metrics": {
+            "fte_reallocation": 4,
+            "fte_reduction_percentage": 40,
+            "annual_labor_cost_savings": 720000
+        },
+        "domain_metrics": {
+            "D1": {
+                "time_saved_per_transaction_hours": 1.25,
+                "efficiency_gain_percentage": 62.5
+            }
+        },
+        "suggested_kpis": [
+            {
+                "name": "Cost per Transaction",
+                "formula": "OPEX / Transactions",
+                "rationale": "Core efficiency metric showing operational cost per unit of work",
+                "benchmark": "Varies by industry",
+                "status": "pending",
+                "calculated_value": null,
+                "variables": [
+                    {
+                        "variable_name": "OPEX",
+                        "source_type": "calculated",
+                        "source_key": "annual_opex_postai",
+                        "human_label": "Annual OPEX Post-AI",
+                        "value": 1420500
+                    },
+                    {
+                        "variable_name": "Transactions",
+                        "source_type": "input",
+                        "source_key": "U21",
+                        "human_label": "Annual Transaction Volume",
+                        "value": null
+                    }
+                ],
+                "missing_inputs": [
+                    "U21: Annual Transaction Volume"
+                ]
+            }
+        ],
+        "recommendations": [
+            "Strong ROI - consider accelerated timeline"
+        ],
+        "session_id": "cb8e0cfa-6646-463b-8257-51c90706dc78"
+    },
+    "error": null
+}
+
+
+Perfect! The pending flow works! 🎉
+
+The response correctly shows:
+
+status: "pending" - KPI couldn't be calculated
+calculated_value: null - No value yet
+variables[
+    1
+].value: null - Transactions (U21) is missing
+missing_inputs: [
+    "U21: Annual Transaction Volume"
+] - Clear message about what's needed
+session_id: "cb8e0cfa-6646-463b-8257-51c90706dc78" - For follow-up!
+
+
+i tested with this curl -X 'POST' \
+  'http: //localhost:8000/api/v1/roi/calculate-kpi' \
+  -H 'accept: application/json' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "session_id": "cb8e0cfa-6646-463b-8257-51c90706dc78",
+    "additional_inputs": {
+        "U21": 50000
+    }
+}'
+
+
+and i got this 
+{
+    "success": true,
+    "calculated_kpis": [
+        {
+            "name": "Cost per Transaction",
+            "formula": "OPEX / Transactions",
+            "rationale": "Core efficiency metric showing operational cost per unit of work",
+            "benchmark": "Varies by industry",
+            "variables": [
+                {
+                    "variable_name": "OPEX",
+                    "source_type": "calculated",
+                    "source_key": "annual_opex_postai",
+                    "human_label": "Annual OPEX Post-AI",
+                    "value": 1420500
+                },
+                {
+                    "variable_name": "Transactions",
+                    "source_type": "input",
+                    "source_key": "U21",
+                    "human_label": "Annual Transaction Volume",
+                    "value": 50000
+                }
+            ],
+            "status": "calculated",
+            "calculated_value": 28.41,
+            "missing_inputs": []
+        }
+    ],
+    "error": null
+}
+
+Thought for 4s
+
+🎉 Complete Success! All tests pass!
+
+Test	Result
+KPI calculated when inputs available	✅ calculated_value: 1420.5
+KPI pending when U21 missing	✅ status: "pending", session_id returned
+Follow-up calculation	✅ calculated_value: 28.41 (1,
+420,
+500 ÷ 50,
+000)

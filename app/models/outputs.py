@@ -1,4 +1,4 @@
-from typing import Optional, List
+from typing import Optional, List, Dict, Any
 from pydantic import BaseModel
 
 class FinancialMetrics(BaseModel):
@@ -29,10 +29,31 @@ class DomainOutputs(BaseModel):
     D1: Optional[DomainD1Outputs] = None
 
 class SuggestedKPI(BaseModel):
+    """Legacy model for backward compatibility"""
     name: str
     formula: str
     rationale: str
     benchmark: Optional[str] = None
+
+class KPIVariable(BaseModel):
+    """Maps a formula variable to its data source"""
+    variable_name: str          # e.g., "OPEX"
+    source_type: str            # "input" | "calculated" | "unknown"
+    source_key: Optional[str] = None   # e.g., "U21" or "annual_opex_postai"
+    human_label: str            # e.g., "Number of Transactions"
+    value: Optional[float] = None      # Actual value if available
+
+class CalculatedKPI(BaseModel):
+    """Enhanced KPI model with calculation support"""
+    name: str
+    formula: str
+    rationale: str
+    benchmark: Optional[str] = None
+    # Calculation fields
+    status: str = "pending"                  # "calculated" | "pending" | "error"
+    calculated_value: Optional[float] = None
+    variables: List[KPIVariable] = []        # Variable breakdown
+    missing_inputs: List[str] = []           # Human-readable missing input names
 
 class ValidationResult(BaseModel):
     is_valid: bool
@@ -45,5 +66,6 @@ class ROISimulationResult(BaseModel):
     financial_metrics: FinancialMetrics
     workforce_metrics: WorkforceMetrics
     domain_metrics: DomainOutputs
-    suggested_kpis: List[SuggestedKPI]
+    suggested_kpis: List[Any]  # List of SuggestedKPI or CalculatedKPI
     recommendations: List[str]
+    session_id: Optional[str] = None  # Present if there are pending KPIs
