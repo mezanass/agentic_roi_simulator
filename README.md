@@ -21,52 +21,66 @@ An AI-powered ROI (Return on Investment) Simulator API built with FastAPI. It ca
 The application uses a **multi-agent orchestration pattern** with 6 specialized agents:
 
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│                    OrchestratorAgent                            │
-│            (Coordinates the entire workflow)                    │
-└───────────────────────────┬─────────────────────────────────────┘
-                            │
-        ┌───────────────────┼───────────────────┐
-        │                   │                   │
-        ▼                   ▼                   ▼
-┌───────────────┐ ┌─────────────────┐ ┌─────────────────────┐
-│ Validation    │ │ Calculation     │ │ KPIDiscoveryAgent   │
-│ Agent         │ │ Agent           │ │ (LLM-powered)       │
-└───────────────┘ └─────────────────┘ └─────────┬───────────┘
-                                                │
-                                    ┌───────────┴───────────┐
-                                    │                       │
-                                    ▼                       ▼
-                          ┌─────────────────┐     ┌─────────────────┐
-                          │ KPICalculation  │     │ ReportAgent     │
-                          │ Agent           │     │ (LLM-powered)   │
-                          └────────┬────────┘     └─────────────────┘
-                                   │
-                          ┌────────┴────────┐
-                          │ Missing inputs? │
-                          └────────┬────────┘
-                      ┌────────────┴────────────┐
-                      │ YES                     │ NO
-                      ▼                         ▼
-              ┌───────────────┐         ┌───────────────┐
-              │ 👤 User       │         │ ✅ KPI        │
-              │ provides      │────────▶│ Calculated    │
-              │ missing data  │         │               │
-              └───────────────┘         └───────────────┘
-                    │
-                    │ /calculate-kpi
-                    └─────────────────▶ (session-based follow-up)
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                           🎭 OrchestratorAgent                               │
+│                     (Master Coordinator - LLM-powered)                       │
+│   Chains all agents together and manages the complete workflow               │
+└────────────────────────────────────┬─────────────────────────────────────────┘
+                                     │
+        ┌────────────────────────────┼────────────────────────────┐
+        │                            │                            │
+        ▼                            ▼                            ▼
+┌───────────────────┐    ┌───────────────────┐    ┌───────────────────────────┐
+│ ValidationAgent   │    │ CalculationAgent  │    │   KPIDiscoveryAgent       │
+│ (No LLM)          │    │ (No LLM)          │    │   (LLM-powered)           │
+│                   │    │                   │    │                           │
+│ • Business rules  │    │ • OPEX/TCO calc   │    │ • Suggests 3-5 KPIs       │
+│ • Input validation│    │ • ROI/NPV calc    │    │ • Maps variables to data  │
+│ • Error detection │    │ • Payback period  │    │ • Calculates or marks     │
+│                   │    │ • Labor savings   │    │   as "pending"            │
+└───────────────────┘    └───────────────────┘    └─────────────┬─────────────┘
+                                                                │
+                                                                ▼
+                                                  ┌───────────────────────────┐
+                                                  │  KPICalculationAgent      │
+                                                  │  (No LLM)                 │
+                                                  │                           │
+                                                  │ • Safe formula evaluation │
+                                                  │ • Variable resolution     │
+                                                  │ • Arithmetic parsing      │
+                                                  └─────────────┬─────────────┘
+                                                                │
+                                        ┌───────────────────────┴───────────┐
+                                        │         Missing Inputs?           │
+                                        └───────────┬───────────────────────┘
+                               ┌────────────────────┴────────────────────┐
+                               │ YES                                     │ NO
+                               ▼                                         ▼
+                    ┌────────────────────┐               ┌───────────────────────┐
+                    │ 👤 HUMAN           │               │ ✅ KPI Calculated     │
+                    │ INTERVENTION       │               │                       │
+                    │                    │               │ Passes to ReportAgent │
+                    │ Returns session_id │               └───────────┬───────────┘
+                    │ User provides      │                           │
+                    │ missing data via   │                           ▼
+                    │ /calculate-kpi     │               ┌───────────────────────┐
+                    └────────┬───────────┘               │    ReportAgent        │
+                             │                           │    (LLM-powered)      │
+                             │                           │                       │
+                             └──────────────────────────▶│ • Executive summary   │
+                                                         │ • Recommendations     │
+                                                         └───────────────────────┘
 ```
 
-| Agent | LLM Required | Purpose |
-|-------|--------------|---------|
-| **BaseAgent** | - | Abstract base class with common LLM interface |
-| **OrchestratorAgent** | ✅ | Master coordinator that chains all agents |
-| **ValidationAgent** | ❌ | Validates input parameters (business rules) |
-| **CalculationAgent** | ❌ | Performs all financial/ROI calculations |
-| **KPIDiscoveryAgent** | ✅ | Uses LLM to suggest KPIs with variable mappings |
-| **KPICalculationAgent** | ❌ | Calculates KPIs from formulas and variables |
-| **ReportAgent** | ✅ | Uses LLM to generate executive summaries |
+| Agent | LLM Required | File | Purpose |
+|-------|:------------:|------|---------|
+| **BaseAgent** | - | `base.py` | Abstract base class with common LLM interface |
+| **OrchestratorAgent** | ✅ | `orchestrator.py` | Master coordinator that chains all agents |
+| **ValidationAgent** | ❌ | `validation.py` | Validates input parameters (business rules) |
+| **CalculationAgent** | ❌ | `calculation.py` | Performs all financial/ROI calculations |
+| **KPIDiscoveryAgent** | ✅ | `kpi_discovery.py` | Uses LLM to suggest KPIs with variable mappings |
+| **KPICalculationAgent** | ❌ | `kpi_calculation.py` | Calculates KPIs from formulas and variables |
+| **ReportAgent** | ✅ | `report.py` | Uses LLM to generate executive summaries |
 
 ### Project Structure
 
@@ -109,7 +123,94 @@ All endpoints are prefixed with `/api/v1` (configurable via `API_V1_PREFIX`):
 | `GET` | `/api/v1/domains` | Lists all 7 supported business domains |
 | `POST` | `/api/v1/roi/simulate` | **Main endpoint** - runs full ROI simulation with KPI calculation |
 | `POST` | `/api/v1/roi/validate` | Validates inputs without running simulation |
-| `POST` | `/api/v1/roi/calculate-kpi` | Calculate pending KPIs with additional inputs |
+| `POST` | `/api/v1/roi/calculate-kpi` | **Follow-up endpoint** - complete pending KPIs with missing inputs |
+
+> [!IMPORTANT]
+> **Endpoint Usage**: Use `/simulate` for new ROI simulations. Use `/calculate-kpi` for providing missing inputs after receiving a `session_id` from a pending KPI response. Do NOT send follow-up data to `/simulate`.
+
+---
+
+## 👤 Human-in-the-Loop Workflow
+
+The system implements a **human-in-the-loop pattern** for dynamic KPI calculation. When the LLM suggests KPIs that require data not provided in the initial request, the system:
+
+1. Returns partial results with `status: "pending"` for incomplete KPIs
+2. Provides a `session_id` for follow-up
+3. Lists `missing_inputs` telling you exactly what data is needed
+
+### Workflow Diagram
+
+```
+┌─────────────────────┐     ┌─────────────────────┐     ┌─────────────────────┐
+│   POST /simulate    │────▶│  Partial Results    │────▶│  User provides      │
+│   (initial request) │     │  session_id: "abc"  │     │  missing data       │
+│                     │     │  status: "pending"  │     │                     │
+└─────────────────────┘     └─────────────────────┘     └──────────┬──────────┘
+                                                                   │
+                                                                   ▼
+┌─────────────────────┐     ┌─────────────────────┐     ┌─────────────────────┐
+│  Complete Results   │◀────│ POST /calculate-kpi │◀────│  Follow-up Request  │
+│  status: "calculated"│     │  (NOT /simulate!)   │     │  with session_id    │
+│  calculated_value   │     │                     │     │  + additional_inputs│
+└─────────────────────┘     └─────────────────────┘     └─────────────────────┘
+```
+
+### Complete Example
+
+**Step 1: Initial simulation (missing U21)**
+```bash
+curl -X POST 'http://localhost:8000/api/v1/roi/simulate' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "use_case_description": "AI customer service automation",
+    "selected_domains": ["D1", "D2"],
+    "universal_inputs": {
+      "U1": 52, "U3": 10, "U4": 15000, "U14": 200000,
+      "U15": 6, "U16": 50000, "U18": 10000
+    },
+    "domain_inputs": {"D1": {"D1.1": 120, "D1.2": 45}}
+  }'
+```
+
+**Response (KPI pending)**
+```json
+{
+  "success": true,
+  "data": {
+    "suggested_kpis": [{
+      "name": "Cost per Transaction",
+      "status": "pending",
+      "missing_inputs": ["U21: Annual Transaction Volume"]
+    }],
+    "session_id": "f589c1a1-ca01-46d0-8614-2f85ee9c991d"
+  }
+}
+```
+
+**Step 2: Provide missing input via `/calculate-kpi`**
+```bash
+curl -X POST 'http://localhost:8000/api/v1/roi/calculate-kpi' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "session_id": "f589c1a1-ca01-46d0-8614-2f85ee9c991d",
+    "additional_inputs": {"U21": 50000}
+  }'
+```
+
+**Response (KPI calculated)**
+```json
+{
+  "success": true,
+  "calculated_kpis": [{
+    "name": "Cost per Transaction",
+    "status": "calculated",
+    "calculated_value": 28.41
+  }]
+}
+```
+
+> [!NOTE]
+> Sessions expire after **2 hours**. If your session has expired, run a new `/simulate` request.
 
 ### Supported Domains (D1-D7)
 
