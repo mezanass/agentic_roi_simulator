@@ -75,7 +75,7 @@ async def simulate(request: Request, body: ROISimulationRequest):
 
 
 @router.post("/calculate-kpi", response_model=CalculateKPIResponse)
-async def calculate_kpi(body: CalculateKPIRequest):
+async def calculate_kpi(request: Request, body: CalculateKPIRequest):
     """
     Calculate pending KPIs with additional user-provided inputs.
     
@@ -106,15 +106,38 @@ async def calculate_kpi(body: CalculateKPIRequest):
     # Check if all KPIs were calculated
     still_pending = [k for k in calculated_kpis if k.get("status") == "pending"]
     
+    # Prepare base response
+    response_data = {
+        "success": True,
+        "calculated_kpis": calculated_kpis
+    }
+    
     if not still_pending:
-        # All done, clean up session
+        # All done, regenerate report
+        from app.agents.report import ReportAgent
+        rep_agent = ReportAgent(request.app.state.llm_client)
+        
+        rep = await rep_agent.regenerate_with_kpis(
+            calculations=context["calculations"],
+            kpis=calculated_kpis
+        )
+        
+        # Populate full report fields
+        calc = context["calculations"]
+        dm = calc.get("domain_metrics", {})
+        
+        response_data.update({
+            "executive_summary": rep["executive_summary"],
+            "financial_metrics": FinancialMetrics(**calc["financial_metrics"]),
+            "workforce_metrics": WorkforceMetrics(**calc["workforce_metrics"]),
+            "domain_metrics": DomainOutputs(D1=DomainD1Outputs(**dm["D1"]) if "D1" in dm else None),
+            "recommendations": rep["recommendations"]
+        })
+        
+        # Clean up session
         SessionStore.delete_session(body.session_id)
     
-    return CalculateKPIResponse(
-        success=True,
-        calculated_kpis=calculated_kpis,
-        error=None
-    )
+    return CalculateKPIResponse(**response_data)
 
 
 @router.post("/validate", response_model=ValidationResponse)

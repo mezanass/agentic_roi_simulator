@@ -25,3 +25,31 @@ class ReportAgent(BaseAgent):
             recs.append("Proceed with planning")
 
         return {"executive_summary": summary.strip() if isinstance(summary, str) else str(summary), "recommendations": recs}
+
+    async def regenerate_with_kpis(self, calculations: Dict[str, Any], kpis: List[Dict[str, Any]]) -> Dict[str, Any]:
+        """Regenerate report with newly calculated KPIs"""
+        fin = calculations.get("financial_metrics", {})
+        
+        kpi_str = ", ".join([f"{k['name']}: {k['calculated_value']}" for k in kpis if k.get('status') == 'calculated'])
+        
+        prompt = (
+            f"Update this ROI summary to include these new KPI results: {kpi_str}. "
+            f"Base context: ROI={fin.get('roi_percentage', 0):.1f}%, Payback={fin.get('payback_months', 0):.1f}mo. "
+            f"Keep it to 2-3 sentences max."
+        )
+        
+        try:
+            summary = await self._call_llm(prompt, system_prompt="Be professional and data-driven.")
+        except:
+            summary = f"ROI simulation complete. Key metrics: {kpi_str}."
+
+        # Re-evaluate recommendations if needed, or keep existing ones
+        # For now, we'll just return the updated summary and a default set of recs
+        recs = ["Analysis complete with all KPIs validated"]
+        if fin.get("roi_percentage", 0) > 100:
+            recs.append("Strategic impact confirmed")
+
+        return {
+            "executive_summary": summary.strip() if isinstance(summary, str) else str(summary),
+            "recommendations": recs
+        }

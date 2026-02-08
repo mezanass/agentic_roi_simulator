@@ -40,6 +40,8 @@ class OrchestratorAgent(BaseAgent):
         
         suggested_kpis = kpis.get("suggested_kpis", [])
         
+        rep = await self.report.execute({"calculations": calc, "validation": val})
+
         # Check if any KPIs are pending and save session
         session_id = None
         pending_kpis = [k for k in suggested_kpis if k.get("status") == "pending"]
@@ -47,10 +49,14 @@ class OrchestratorAgent(BaseAgent):
             session_id = SessionStore.save_context(
                 validated_inputs=validated_inputs,
                 calculations=calc,
-                pending_kpis=pending_kpis
+                pending_kpis=pending_kpis,
+                initial_report={
+                    "executive_summary": rep["executive_summary"],
+                    "recommendations": rep["recommendations"],
+                    "suggested_kpis": suggested_kpis,
+                    "validation": val
+                }
             )
-        
-        rep = await self.report.execute({"calculations": calc, "validation": val})
 
         result = {
             "success": True,
