@@ -109,7 +109,106 @@ app/
         ├── health.py    # Health endpoint
         ├── domains.py   # Domains listing endpoint
         └── roi.py       # ROI simulation & validation endpoints
+
+frontend/                # Streamlit Frontend (separate application)
+├── streamlit_app.py     # Main Streamlit application
+├── config.py            # Domain and input definitions
+├── Dockerfile           # Frontend container configuration
+└── requirements.txt     # Frontend dependencies
 ```
+
+---
+
+## 🖥️ Streamlit Frontend
+
+A separate **Streamlit web application** that provides an intuitive UI for the ROI Simulator API.
+
+### Key Features
+
+| Feature | Description |
+|---------|-------------|
+| **Use Case Input** | Text area for describing the AI use case (min 20 chars) |
+| **Domain Selection** | Multi-select dropdown with 7 domains (D1-D7) |
+| **Dynamic Inputs** | Domain-specific inputs appear/hide based on selection |
+| **Required Fields** | Marked with `*`, with validation before submission |
+| **Optional Fields** | Checkbox toggle to include/exclude optional inputs |
+| **Simulation** | POST to `/simulate`, displays financial metrics and KPIs |
+| **KPI Follow-up** | Modal prompts for missing inputs, calls `/calculate-kpi` with session_id |
+
+### Input Field Mapping
+
+**Universal Inputs (Always Shown)**:
+
+| ID | Label | Type | Required |
+|----|-------|------|----------|
+| U1 | Project Duration | Weeks | ✅ |
+| U2 | Discount Rate (WACC) | % | ❌ |
+| U3 | Baseline FTEs | Count | ✅ |
+| U4 | Avg Fully Loaded Cost per FTE | MAD/month | ✅ |
+| U5 | HR/Management Overhead | % | ✅ (default 15%) |
+| U6 | Training Cost per FTE | MAD/year | ❌ |
+| U7-U13 | Infrastructure Costs | MAD/year | Various |
+| U14 | AI Implementation CAPEX | MAD | ✅ |
+| U15 | Post-AI FTEs Required | Count | ✅ |
+| U16 | AI Platform Subscription | MAD/year | ✅ |
+| U17 | API Usage Costs | MAD/year | ❌ |
+| U18 | AI Maintenance & Support | MAD/year | ✅ |
+| U19 | Space Reduction | % | ❌ |
+| U20 | Retired Software Licenses | MAD/year | ❌ |
+| U21 | Monthly Transaction Volume | Count | ❌ |
+
+**Domain Inputs (Conditional - shown when domain is selected)**:
+
+| Domain | Inputs |
+|--------|--------|
+| D1 | D1.1 Baseline AHT*, D1.2 Post-AI AHT* |
+| D2 | (Uses universal inputs only) |
+| D3 | D3.1-D3.6 (Error/Accuracy/Quality costs) |
+| D4 | D4.1-D4.6 (CSAT/NPS/Response time) |
+| D5 | D5.1-D5.4 (Fraud/Leakage) |
+| D6 | D6.1-D6.5 (Revenue/Churn) |
+| D7 | D7.1-D7.5 (Assets/Maintenance) |
+
+### UI Flow
+
+```mermaid
+flowchart TD
+    A[User fills form] --> B[Select domains]
+    B --> C[Domain inputs appear]
+    C --> D[Fill required fields]
+    D --> E[Click Simulate]
+    E --> F[POST /simulate]
+    F --> G{Response}
+    G -->|Success + all KPIs calculated| H[Display results]
+    G -->|Pending KPIs| I[Show missing inputs form]
+    I --> J[User fills missing inputs]
+    J --> K[POST /calculate-kpi with session_id]
+    K --> L[Update results display]
+```
+
+### Session-Based KPI Flow
+
+The frontend implements the human-in-the-loop pattern using `st.session_state`:
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant Streamlit
+    participant API
+    
+    User->>Streamlit: Fill form & click Simulate
+    Streamlit->>API: POST /simulate
+    API-->>Streamlit: Response with session_id + pending KPIs
+    Streamlit->>Streamlit: Store session_id in st.session_state
+    Streamlit->>User: Show missing inputs form
+    User->>Streamlit: Fill missing values
+    Streamlit->>API: POST /calculate-kpi (session_id + values)
+    API-->>Streamlit: Calculated KPIs
+    Streamlit->>User: Display completed results
+```
+
+> [!NOTE]
+> The `session_id` from `/simulate` is stored in Streamlit's session state and reused when calling `/calculate-kpi`. Sessions expire after 2 hours.
 
 ---
 
@@ -269,10 +368,24 @@ curl -X POST 'http://localhost:8000/api/v1/roi/calculate-kpi' \
    - Swagger UI: http://localhost:8000/docs
    - ReDoc: http://localhost:8000/redoc
 
-### Docker Deployment
+### Docker Deployment (Recommended)
+
+Start both backend and frontend with Docker Compose:
 
 ```bash
 docker-compose up --build
+```
+
+Access the application:
+- 🖥️ **Frontend (Streamlit)**: http://localhost:8501
+- 🔌 **Backend API**: http://localhost:8000
+- 📚 **API Docs**: http://localhost:8000/docs
+
+Using Makefile:
+```bash
+make start      # Build and start in background
+make logs       # View backend logs
+make down       # Stop containers
 ```
 
 ---
