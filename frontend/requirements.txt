@@ -1,3 +1,9 @@
 # Frontend dependencies for ROI Simulator
-streamlit>=1.30.0
+streamlit>=1.34.0
 requests>=2.31.0
+# Data Processing & Visualization
+pandas 
+numpy 
+plotly 
+# Environment & Configuration
+python-dotenv
