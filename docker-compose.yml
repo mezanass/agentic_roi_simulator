@@ -54,7 +54,10 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
     container_name: roi-simulator-frontend
-    restart: unless-stopped
+    # --- ADD THESE TWO LINES ---
+    volumes:
+      - ./frontend:/app
+    # ---------------------------
     ports:
       - "8501:8501"
     environment:
